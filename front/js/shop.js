@@ -52,9 +52,8 @@ async function addToCart(productId) {
     try {
         await API.cart.add(productId, 1);
         await updateCartCount();
-        alert('Товар добавлен в корзину!');
     } catch (error) {
-        alert('Ошибка: ' + error.message);
+        console.error('Ошибка при добавлении в корзину:', error);
     }
 }
 

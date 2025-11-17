@@ -110,13 +110,13 @@ public class DatabaseManager {
             "VALUES (2, 'user', '" + userPasswordHash + "', 'Тестовый Пользователь', 'user@example.com', 'user')");
         
         stmt.execute("INSERT OR IGNORE INTO products (id, name, description, price, quantity, image_path, category) " +
-            "VALUES (1, 'Клетка для хомяка', 'Просторная клетка с колесом и домиком', 2500.00, 10, 'images/hamster-cage.jpg', 'Жилье')");
+            "VALUES (1, 'Клетка для хомяка', 'Просторная клетка с колесом и домиком', 166.67, 10, 'images/hamster-cage.jpg', 'Жилье')");
         
         stmt.execute("INSERT OR IGNORE INTO products (id, name, description, price, quantity, image_path, category) " +
-            "VALUES (2, 'Корм для кота', 'Премиум корм для кошек, 3 кг', 1200.00, 25, 'images/cat-food.jpg', 'Корм')");
+            "VALUES (2, 'Корм для кота', 'Премиум корм для кошек, 3 кг', 80.00, 25, 'images/cat-food.jpg', 'Корм')");
         
         stmt.execute("INSERT OR IGNORE INTO products (id, name, description, price, quantity, image_path, category) " +
-            "VALUES (3, 'Котик', 'Милый рыжий котенок, 3 месяца', 5000.00, 3, 'images/kitten.jpg', 'Животные')");
+            "VALUES (3, 'Котик', 'Милый рыжий котенок, 3 месяца', 333.33, 3, 'images/kitten.jpg', 'Животные')");
     }
     
     public static void closeConnection() {
