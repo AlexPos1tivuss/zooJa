@@ -48,15 +48,15 @@ async function loadStatistics() {
         const statsGrid = document.getElementById('statsGrid');
         statsGrid.innerHTML = `
             <div class="stat-card">
-                <div class="stat-value">${stats.totalRevenue?.toFixed(2) || 0} ₽</div>
+                <div class="stat-value">${stats.totalRevenue?.toFixed(2) || 0} BYN</div>
                 <div class="stat-label">Выручка</div>
             </div>
             <div class="stat-card" style="background: linear-gradient(135deg, #2196F3, #1976D2);">
-                <div class="stat-value">${stats.totalCosts?.toFixed(2) || 0} ₽</div>
+                <div class="stat-value">${stats.totalCosts?.toFixed(2) || 0} BYN</div>
                 <div class="stat-label">Расходы</div>
             </div>
             <div class="stat-card" style="background: linear-gradient(135deg, #FF9800, #F57C00);">
-                <div class="stat-value">${stats.profit?.toFixed(2) || 0} ₽</div>
+                <div class="stat-value">${stats.profit?.toFixed(2) || 0} BYN</div>
                 <div class="stat-label">Прибыль</div>
             </div>
             <div class="stat-card" style="background: linear-gradient(135deg, #9C27B0, #7B1FA2);">
@@ -111,7 +111,7 @@ async function loadProducts() {
                         <tr>
                             <td>${p.id}</td>
                             <td>${p.name}</td>
-                            <td>${p.price.toFixed(2)} ₽</td>
+                            <td>${p.price.toFixed(2)} BYN</td>
                             <td>${p.quantity}</td>
                             <td>
                                 <button class="btn btn-secondary" onclick="showEditProductModal(${p.id})">Изменить</button>
@@ -147,7 +147,7 @@ async function loadOrders() {
                         <tr>
                             <td>${o.id}</td>
                             <td>${new Date(o.createdAt).toLocaleString('ru-RU')}</td>
-                            <td>${o.totalPrice.toFixed(2)} ₽</td>
+                            <td>${o.totalPrice.toFixed(2)} BYN</td>
                             <td>
                                 ${o.items.map(i => `${i.productName} (${i.quantity} шт.)`).join(', ')}
                             </td>

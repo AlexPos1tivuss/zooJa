@@ -54,13 +54,13 @@ async function loadProfile() {
                 <div class="order-card">
                     <h3>Заказ №${order.id}</h3>
                     <p><strong>Дата:</strong> ${date}</p>
-                    <p><strong>Сумма:</strong> ${order.totalPrice.toFixed(2)} ₽</p>
+                    <p><strong>Сумма:</strong> ${order.totalPrice.toFixed(2)} BYN</p>
                     <p><strong>Статус:</strong> ${order.status === 'completed' ? 'Выполнен' : order.status}</p>
                     <div class="order-items">
                         <h4>Товары:</h4>
                         ${order.items.map(item => `
                             <div class="order-item">
-                                ${item.productName} - ${item.quantity} шт. × ${item.price.toFixed(2)} ₽ = ${(item.quantity * item.price).toFixed(2)} ₽
+                                ${item.productName} - ${item.quantity} шт. × ${item.price.toFixed(2)} BYN = ${(item.quantity * item.price).toFixed(2)} BYN
                             </div>
                         `).join('')}
                     </div>

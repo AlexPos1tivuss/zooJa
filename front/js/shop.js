@@ -34,7 +34,7 @@ async function loadProducts() {
                 <div class="product-info">
                     <div class="product-name">${product.name}</div>
                     <div class="product-description">${product.description}</div>
-                    <div class="product-price">${product.price.toFixed(2)} ₽</div>
+                    <div class="product-price">${product.price.toFixed(2)} BYN</div>
                     <div class="product-quantity">В наличии: ${product.quantity} шт.</div>
                     <button class="btn btn-primary" onclick="addToCart(${product.id})" 
                             ${product.quantity === 0 ? 'disabled' : ''}>

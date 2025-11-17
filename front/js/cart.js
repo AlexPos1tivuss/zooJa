@@ -29,7 +29,7 @@ async function loadCart() {
         
         if (cartItems.length === 0) {
             container.innerHTML = '<p style="text-align: center; padding: 2rem;">Корзина пуста</p>';
-            document.getElementById('totalPrice').textContent = '0 ₽';
+            document.getElementById('totalPrice').textContent = '0 BYN';
             return;
         }
         
@@ -44,20 +44,20 @@ async function loadCart() {
                     <img src="${item.product.imagePath}" alt="${item.product.name}" class="cart-item-image">
                     <div class="cart-item-info">
                         <h3>${item.product.name}</h3>
-                        <div class="product-price">${item.product.price.toFixed(2)} ₽</div>
+                        <div class="product-price">${item.product.price.toFixed(2)} BYN</div>
                         <div class="cart-item-controls">
                             <button class="quantity-btn" onclick="updateQuantity(${item.productId}, ${item.quantity - 1})">-</button>
                             <span style="margin: 0 1rem;">${item.quantity}</span>
                             <button class="quantity-btn" onclick="updateQuantity(${item.productId}, ${item.quantity + 1})">+</button>
                             <button class="btn btn-secondary" onclick="removeItem(${item.productId})" style="margin-left: auto;">Удалить</button>
                         </div>
-                        <div style="margin-top: 0.5rem;">Итого: ${itemTotal.toFixed(2)} ₽</div>
+                        <div style="margin-top: 0.5rem;">Итого: ${itemTotal.toFixed(2)} BYN</div>
                     </div>
                 </div>
             `;
         }).join('');
         
-        document.getElementById('totalPrice').textContent = `${total.toFixed(2)} ₽`;
+        document.getElementById('totalPrice').textContent = `${total.toFixed(2)} BYN`;
     } catch (error) {
         console.error('Error loading cart:', error);
     }
