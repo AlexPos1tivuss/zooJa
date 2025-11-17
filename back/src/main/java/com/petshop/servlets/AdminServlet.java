@@ -13,15 +13,10 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
-import java.sql.Connection;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import com.petshop.utils.DatabaseManager;
 
 public class AdminServlet extends HttpServlet {
     private OrderDAO orderDAO = new OrderDAO();
@@ -192,55 +187,7 @@ public class AdminServlet extends HttpServlet {
     }
     
     private Map<String, Object> getStatistics() throws SQLException {
-        Map<String, Object> stats = new HashMap<>();
-        
-        try (Connection conn = DatabaseManager.getConnection();
-             Statement stmt = conn.createStatement()) {
-            
-            ResultSet rs = stmt.executeQuery(
-                "SELECT SUM(total_price) as total_revenue FROM orders"
-            );
-            if (rs.next()) {
-                stats.put("totalRevenue", rs.getDouble("total_revenue"));
-            }
-            
-            rs = stmt.executeQuery(
-                "SELECT COUNT(*) as total_orders FROM orders"
-            );
-            if (rs.next()) {
-                stats.put("totalOrders", rs.getInt("total_orders"));
-            }
-            
-            rs = stmt.executeQuery(
-                "SELECT SUM(cost) as total_costs FROM restock_events"
-            );
-            if (rs.next()) {
-                stats.put("totalCosts", rs.getDouble("total_costs"));
-            }
-            
-            double revenue = (Double) stats.getOrDefault("totalRevenue", 0.0);
-            double costs = (Double) stats.getOrDefault("totalCosts", 0.0);
-            stats.put("profit", revenue - costs);
-            
-            rs = stmt.executeQuery(
-                "SELECT p.name, SUM(oi.quantity) as total_sold " +
-                "FROM order_items oi " +
-                "JOIN products p ON oi.product_id = p.id " +
-                "GROUP BY p.id, p.name " +
-                "ORDER BY total_sold DESC"
-            );
-            
-            List<Map<String, Object>> topProducts = new ArrayList<>();
-            while (rs.next()) {
-                Map<String, Object> product = new HashMap<>();
-                product.put("name", rs.getString("name"));
-                product.put("totalSold", rs.getInt("total_sold"));
-                topProducts.add(product);
-            }
-            stats.put("topProducts", topProducts);
-        }
-        
-        return stats;
+        return orderDAO.getStatistics();
     }
     
     private boolean isAdmin(HttpSession session) {

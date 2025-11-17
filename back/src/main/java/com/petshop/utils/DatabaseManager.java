@@ -1,5 +1,6 @@
 package com.petshop.utils;
 
+import org.mindrot.jbcrypt.BCrypt;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -99,11 +100,14 @@ public class DatabaseManager {
     private static void seedInitialData(Connection conn) throws SQLException {
         Statement stmt = conn.createStatement();
         
-        stmt.execute("INSERT OR IGNORE INTO users (id, username, password, full_name, email, role) " +
-            "VALUES (1, 'admin', 'admin123', 'Администратор', 'admin@petshop.com', 'admin')");
+        String adminPasswordHash = BCrypt.hashpw("admin123", BCrypt.gensalt());
+        String userPasswordHash = BCrypt.hashpw("user123", BCrypt.gensalt());
         
         stmt.execute("INSERT OR IGNORE INTO users (id, username, password, full_name, email, role) " +
-            "VALUES (2, 'user', 'user123', 'Тестовый Пользователь', 'user@example.com', 'user')");
+            "VALUES (1, 'admin', '" + adminPasswordHash + "', 'Администратор', 'admin@petshop.com', 'admin')");
+        
+        stmt.execute("INSERT OR IGNORE INTO users (id, username, password, full_name, email, role) " +
+            "VALUES (2, 'user', '" + userPasswordHash + "', 'Тестовый Пользователь', 'user@example.com', 'user')");
         
         stmt.execute("INSERT OR IGNORE INTO products (id, name, description, price, quantity, image_path, category) " +
             "VALUES (1, 'Клетка для хомяка', 'Просторная клетка с колесом и домиком', 2500.00, 10, 'images/hamster-cage.jpg', 'Жилье')");
