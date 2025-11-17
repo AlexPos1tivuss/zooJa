@@ -18,11 +18,15 @@ public class CartDAO {
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
                     CartItem item = extractCartItem(rs);
-                    item.setProduct(productDAO.getProductById(item.getProductId()));
                     items.add(item);
                 }
             }
         }
+        
+        for (CartItem item : items) {
+            item.setProduct(productDAO.getProductById(item.getProductId()));
+        }
+        
         return items;
     }
     
