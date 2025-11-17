@@ -15,11 +15,12 @@ public class CartDAO {
         try (Connection conn = DatabaseManager.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
             stmt.setInt(1, userId);
-            ResultSet rs = stmt.executeQuery();
-            while (rs.next()) {
-                CartItem item = extractCartItem(rs);
-                item.setProduct(productDAO.getProductById(item.getProductId()));
-                items.add(item);
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    CartItem item = extractCartItem(rs);
+                    item.setProduct(productDAO.getProductById(item.getProductId()));
+                    items.add(item);
+                }
             }
         }
         return items;
@@ -34,21 +35,21 @@ public class CartDAO {
             try (PreparedStatement checkStmt = conn.prepareStatement(checkQuery)) {
                 checkStmt.setInt(1, userId);
                 checkStmt.setInt(2, productId);
-                ResultSet rs = checkStmt.executeQuery();
-                
-                if (rs.next()) {
-                    try (PreparedStatement updateStmt = conn.prepareStatement(updateQuery)) {
-                        updateStmt.setInt(1, quantity);
-                        updateStmt.setInt(2, userId);
-                        updateStmt.setInt(3, productId);
-                        return updateStmt.executeUpdate() > 0;
-                    }
-                } else {
-                    try (PreparedStatement insertStmt = conn.prepareStatement(insertQuery)) {
-                        insertStmt.setInt(1, userId);
-                        insertStmt.setInt(2, productId);
-                        insertStmt.setInt(3, quantity);
-                        return insertStmt.executeUpdate() > 0;
+                try (ResultSet rs = checkStmt.executeQuery()) {
+                    if (rs.next()) {
+                        try (PreparedStatement updateStmt = conn.prepareStatement(updateQuery)) {
+                            updateStmt.setInt(1, quantity);
+                            updateStmt.setInt(2, userId);
+                            updateStmt.setInt(3, productId);
+                            return updateStmt.executeUpdate() > 0;
+                        }
+                    } else {
+                        try (PreparedStatement insertStmt = conn.prepareStatement(insertQuery)) {
+                            insertStmt.setInt(1, userId);
+                            insertStmt.setInt(2, productId);
+                            insertStmt.setInt(3, quantity);
+                            return insertStmt.executeUpdate() > 0;
+                        }
                     }
                 }
             }
