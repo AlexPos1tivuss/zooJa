@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - Зоомагазин</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand"><a href="index.html" style="color: inherit; text-decoration: none;">Зоомагазин</a></div>
+            <div class="nav-links">
+                <a href="shop.html" class="nav-link">Магазин</a>
+                <a href="cart.html" class="nav-link">Корзина</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+                <a href="#" class="nav-link" id="logoutBtn">Выйти</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Мой профиль</h1>
+        
+        <div class="profile-section">
+            <h2>Личная информация</h2>
+            <div class="profile-info" id="profileInfo"></div>
+        </div>
+
+        <div class="profile-section">
+            <h2>История заказов</h2>
+            <div class="orders-list" id="ordersList"></div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

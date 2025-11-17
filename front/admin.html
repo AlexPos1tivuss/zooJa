@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - Зоомагазин</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand"><a href="index.html" style="color: inherit; text-decoration: none;">Зоомагазин - Админ</a></div>
+            <div class="nav-links">
+                <a href="shop.html" class="nav-link">Магазин</a>
+                <a href="admin.html" class="nav-link">Админ-панель</a>
+                <a href="#" class="nav-link" id="logoutBtn">Выйти</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Админ-панель</h1>
+        
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="statistics">Статистика</button>
+            <button class="tab-btn" data-tab="products">Товары</button>
+            <button class="tab-btn" data-tab="orders">Заказы</button>
+        </div>
+
+        <div class="tab-content active" id="statistics">
+            <div class="stats-grid" id="statsGrid"></div>
+            <div class="top-products" id="topProducts"></div>
+        </div>
+
+        <div class="tab-content" id="products">
+            <button class="btn btn-primary" id="addProductBtn">Добавить товар</button>
+            <div class="products-table" id="productsTable"></div>
+        </div>
+
+        <div class="tab-content" id="orders">
+            <div class="orders-table" id="ordersTable"></div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

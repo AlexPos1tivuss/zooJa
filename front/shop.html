@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин - Зоомагазин</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand"><a href="index.html" style="color: inherit; text-decoration: none;">Зоомагазин</a></div>
+            <div class="nav-links">
+                <a href="shop.html" class="nav-link">Магазин</a>
+                <a href="cart.html" class="nav-link">Корзина <span id="cartCount" class="badge">0</span></a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+                <a href="#" class="nav-link" id="logoutBtn">Выйти</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Наши товары</h1>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/shop.js"></script>
+</body>
+</html>
