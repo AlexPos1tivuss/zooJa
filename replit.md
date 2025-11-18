@@ -4,6 +4,25 @@
 
 This is a Russian-language e-commerce web application for a pet shop ("Зоомагазин"). The application features a customer-facing storefront for browsing products and managing orders, along with an administrative dashboard for managing inventory, viewing statistics, and processing orders. The system implements role-based access control with separate interfaces for regular users and administrators.
 
+## Recent Changes (November 18, 2025)
+
+**Bug Fixes**:
+- Fixed "stmt pointer is closed" error in CartDAO.getCartItems() - separated ResultSet iteration from nested DAO calls
+- Fixed same issue in OrderDAO methods (getOrdersByUserId, getAllOrders, getOrderById, getOrderItems)
+- SQLite now properly handles multiple database operations without conflicts
+
+**Features**:
+- Removed alert popup when adding items to cart (now silent with auto-updating counter)
+- Product prices reduced by 15x to more realistic BYN values:
+  - Клетка для хомяка: 166.67 BYN
+  - Корм для кота: 80.00 BYN
+  - Котик: 333.33 BYN
+- Test order created in database for demonstration purposes (Order #3)
+
+**Technical Improvements**:
+- All ResultSet operations now use try-with-resources for proper cleanup
+- Database connection lifecycle properly managed to prevent "stmt pointer" errors
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
@@ -130,9 +149,16 @@ Preferred communication style: Simple, everyday language.
 
 ### Database
 
-**Type**: Not explicitly specified in frontend code
-- **Likely**: Relational database (PostgreSQL, MySQL, or SQLite)
-- **Rationale**: Structured data with clear relationships between users, products, orders, and cart items
+**Type**: SQLite (petshop.db)
+- **Implementation**: JDBC with PreparedStatements throughout DAO layer
+- **Connection Management**: Singleton pattern via DatabaseManager
+- **Rationale**: Lightweight, embedded database perfect for this application size
+- **Key Features**:
+  - Auto-initialization on first connection
+  - Seeded with admin (admin/admin123) and user (user/user123) accounts
+  - BCrypt password hashing for security
+  - Foreign key constraints enabled
+  - Default product prices in BYN (Belarusian Rubles)
 
 ### Static Assets
 
