@@ -48,13 +48,18 @@ public class OrderDAO {
         try (Connection conn = DatabaseManager.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
             stmt.setInt(1, userId);
-            ResultSet rs = stmt.executeQuery();
-            while (rs.next()) {
-                Order order = extractOrder(rs);
-                order.setItems(getOrderItems(order.getId()));
-                orders.add(order);
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    Order order = extractOrder(rs);
+                    orders.add(order);
+                }
             }
         }
+        
+        for (Order order : orders) {
+            order.setItems(getOrderItems(order.getId()));
+        }
+        
         return orders;
     }
     
@@ -66,26 +71,35 @@ public class OrderDAO {
              ResultSet rs = stmt.executeQuery()) {
             while (rs.next()) {
                 Order order = extractOrder(rs);
-                order.setItems(getOrderItems(order.getId()));
                 orders.add(order);
             }
         }
+        
+        for (Order order : orders) {
+            order.setItems(getOrderItems(order.getId()));
+        }
+        
         return orders;
     }
     
     public Order getOrderById(int id) throws SQLException {
         String query = "SELECT * FROM orders WHERE id = ?";
+        Order order = null;
         try (Connection conn = DatabaseManager.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
             stmt.setInt(1, id);
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                Order order = extractOrder(rs);
-                order.setItems(getOrderItems(order.getId()));
-                return order;
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    order = extractOrder(rs);
+                }
             }
         }
-        return null;
+        
+        if (order != null) {
+            order.setItems(getOrderItems(order.getId()));
+        }
+        
+        return order;
     }
     
     public List<OrderItem> getOrderItems(int orderId) throws SQLException {
@@ -94,9 +108,10 @@ public class OrderDAO {
         try (Connection conn = DatabaseManager.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
             stmt.setInt(1, orderId);
-            ResultSet rs = stmt.executeQuery();
-            while (rs.next()) {
-                items.add(extractOrderItem(rs));
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    items.add(extractOrderItem(rs));
+                }
             }
         }
         return items;
